@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-800 font-sans;
+    font-feature-settings: 'ss01' on;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-stone-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-stone-50;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  /* Section label — small caps kicker above each heading */
+  .section-kicker {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+
+  .section-heading {
+    @apply font-serif text-3xl sm:text-4xl leading-tight text-stone-900 mt-3;
+  }
+
+  /* Thin hairline rules that anchor the editorial layout */
+  .rule {
+    @apply border-stone-200;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-colors duration-200;
+  }
+
+  .btn-solid {
+    @apply btn bg-stone-900 text-stone-50 hover:bg-stone-700;
+  }
+
+  .btn-outline {
+    @apply btn border border-stone-300 text-stone-800 hover:border-stone-900 hover:bg-stone-900 hover:text-stone-50;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-md border border-stone-200 bg-stone-100 px-2 py-1 font-mono text-[11px] text-stone-600;
+  }
+}
+
+@layer utilities {
+  /* Reveal-on-scroll: gentle fade/translate, disabled for reduced motion */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
